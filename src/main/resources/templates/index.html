@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Test Giao Dịch E-commerce</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background-color: #f4f4f9;}
+        .container { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); max-width: 600px; margin: auto;}
+        .info-box { background: #e3f2fd; padding: 15px; border-radius: 5px; margin-bottom: 20px;}
+        .btn { padding: 10px 15px; border: none; border-radius: 5px; cursor: pointer; color: white; font-size: 16px; margin-right: 10px;}
+        .btn-success { background-color: #28a745; }
+        .btn-danger { background-color: #dc3545; }
+        .alert { padding: 10px; margin-bottom: 20px; border-radius: 5px; font-weight: bold;}
+        .alert-success { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb;}
+        .alert-danger { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb;}
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2 style="text-align: center; color: #333;">Kiểm thử Transaction (Rollback)</h2>
+
+    <div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}"></div>
+    <div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}"></div>
+
+    <div class="info-box">
+        <h3>Trạng thái hiện tại trong Database:</h3>
+        <p>📦 <strong>Đơn hàng ID:</strong> <span th:text="${order.id}"></span> | <strong>Trạng thái:</strong> <span style="color: blue; font-weight: bold;" th:text="${order.status}"></span></p>
+        <p>💳 <strong>Ví ID:</strong> <span th:text="${wallet.id}"></span> | <strong>Số dư:</strong> <span style="color: green; font-weight: bold;" th:text="${wallet.balance} + ' VNĐ'"></span></p>
+    </div>
+
+    <div style="text-align: center; margin-top: 20px;">
+        <form th:action="@{/pay}" method="post" style="display: inline-block;">
+            <input type="hidden" name="simulateError" value="false">
+            <button type="submit" class="btn btn-success">Thanh toán (Không lỗi)</button>
+        </form>
+
+        <form th:action="@{/pay}" method="post" style="display: inline-block;">
+            <input type="hidden" name="simulateError" value="true">
+            <button type="submit" class="btn btn-danger">Thanh toán (Giả lập Lỗi Mạng)</button>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>
